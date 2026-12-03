@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taksh Pathak</title>
+<meta name="description" content="Taksh Pathak: Computer Science at Arizona State University. I build AI systems that can be measured and trusted: LLM agents, retrieval, evaluation and computer vision.">
+<meta property="og:title" content="Taksh Pathak">
+<meta property="og:description" content="AI engineering: LLM agents, RAG, evaluation, computer vision. CS @ Arizona State University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taksh1205.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%233c3b3b'/><text x='32' y='41' font-family='Arial' font-size='24' font-weight='700' fill='white' text-anchor='middle'>TP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">Taksh Pathak</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="card intro">
+    <div class="intro-head">
+      <h1>Hi, I'm Taksh</h1>
+      <p class="kicker">AI systems that can be measured and trusted</p>
+    </div>
+    <div class="intro-body">
+      <p>Welcome to my website. Read a little <a href="#about">about me</a>, look through my
+      <a href="#projects">projects</a> and <a href="#experience">experience</a>, or
+      <a href="#contact">get in touch</a>. Everything here links to code you can run.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="profile" aria-label="Profile">
+    <div class="avatar" aria-hidden="true">TP</div>
+    <h2 class="name">Taksh Pathak</h2>
+    <p class="role">Computer Science · Arizona State University</p>
+    <p class="meta">B.S. 2027 · Tempe, Arizona</p>
+  </section>
+
+  <hr>
+
+  <section id="about" class="block">
+    <h3>About</h3>
+    <p>I'm a Computer Science student at <strong>Arizona State University</strong> who builds AI
+    systems that can be measured and trusted: LLM agents, retrieval, and vision-language pipelines
+    with a deterministic check behind every number and a human approval behind every action.</p>
+    <p>I write evaluation sets <em>before</em> a model sees them, keep failed runs in the repository,
+    and ship everything with tests and CI. I'm the founder of
+    <a href="https://github.com/taksh1205/heartstrings-ai">HeartStrings</a>, a local-first platform
+    that helps families preserve the stories of the people they love.</p>
+    <p class="focus">Agentic AI · RAG · LLM evaluation · Multimodal and computer vision · ML infrastructure</p>
+  </section>
+
+  <hr>
+
+  <section id="projects" class="block">
+    <h3>Projects</h3>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/heartstrings-ai">HeartStrings</a></h4>
+        <span class="when">Founder</span>
+      </div>
+      <p>A local-first AI platform for family memories. Grandparents can answer an interviewer out
+      loud; Whisper transcribes locally in the background; a Memory Companion answers only with
+      quotations from what the family said, and each quote can play the exact seconds it came from.
+      Public memorial pages behind a QR code.</p>
+      <p class="result">On a frozen held-out set of 79 unseen questions: <strong>90% correct</strong>
+      with a 4-bit Qwen3-4B on CPU (from 70% in the previous release), declining 25 of 27 unanswerable
+      questions. 200 tests on SQLite and PostgreSQL; real models verified in CI.</p>
+      <p class="tags">FastAPI · PyTorch · Faster-Whisper · CLIP · cross-encoders · llama.cpp · pgvector · React</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/agentos">AgentOS</a></h4>
+        <span class="when">Personal project</span>
+      </div>
+      <p>A five-agent LangGraph system (planner, research, data, action, verifier) over 11 MCP tools,
+      with pgvector RAG and human approvals bound to a digest of exactly what will be written.</p>
+      <p class="result">A 4-bit <strong>Qwen3-4B on CPU matched GPT-4.1-mini (83.3% each)</strong> on a
+      frozen held-out benchmark; <strong>0 unapproved writes in 333 live runs</strong>.</p>
+      <p class="tags">LangGraph · MCP · RAG · FastAPI · pgvector · LLM evaluation</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/easy-route-auto-ai">Easy Route Auto AI</a></h4>
+        <span class="when">Internship project</span>
+      </div>
+      <p>An LLM car-rental assistant where the model proposes a typed plan and the server decides:
+      constraint reconciliation, cited retrieval over policy documents, transactional bookings.</p>
+      <p class="result">Live planner <strong>11/11</strong> on the frozen release set;
+      <strong>0 unsafe outcomes</strong> across all evaluation suites.</p>
+      <p class="tags">LLM planning · Hybrid retrieval · FastAPI · Evaluation</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/robosentinel-ai">RoboSentinel AI</a></h4>
+        <span class="when">Research platform</span>
+      </div>
+      <p>Anomaly detection for robot video: neural visual memory, CNN review and conformal
+      calibration, with timestamped evidence for every flag.</p>
+      <p class="result">Reviewed <strong>40/40</strong> represented anomalies while reviewing only 2 of
+      40 normal frames; failure cases (unfamiliar shapes) are reported, not hidden.</p>
+      <p class="tags">PyTorch · OpenCV · Computer vision · Conformal prediction</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/avatar-computer-vision">Avatar Vision</a></h4>
+        <span class="when">ASU research</span>
+      </div>
+      <p>Computer-vision feature engineering and research-data integrity tooling for a human–robot
+      interaction study, with provenance audits and CI on Python 3.11–3.13.</p>
+      <p class="tags">OpenCV · Python · Research data engineering</p>
+    </article>
+
+    <p class="more"><a class="button" href="https://github.com/taksh1205?tab=repositories">All repositories</a></p>
+  </section>
+
+  <hr>
+
+  <section id="experience" class="block">
+    <h3>Experience</h3>
+    <ul class="timeline">
+      <li>
+        <div class="row"><strong>Undergraduate Research Assistant</strong><span class="org">Arizona State University</span></div>
+        <p>Vision-language-model analysis of perception failures for an autonomous delivery robot;
+        computer-vision feature pipelines for human–robot interaction research.</p>
+      </li>
+      <li>
+        <div class="row"><strong>AI Intern</strong><span class="org">Easy Route Auto · Tempe, AZ</span></div>
+        <p>Built an LLM customer assistant with retrieval over inventory, records and scheduling.</p>
+      </li>
+      <li>
+        <div class="row"><strong>Founder</strong><span class="org">HeartStrings</span></div>
+        <p>AI digital-legacy platform: multimodal interviews and source-grounded family memory.</p>
+      </li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section id="skills" class="block">
+    <h3>Skills</h3>
+    <dl class="skills">
+      <dt>AI / ML</dt>
+      <dd>PyTorch · Hugging Face Transformers · LangGraph · LangChain · MCP · OpenAI and Anthropic APIs ·
+      llama.cpp · sentence-transformers · FAISS · OpenCV · LLaVA-OneVision · Qwen · Whisper</dd>
+      <dt>Backend and data</dt>
+      <dd>Python · FastAPI · Pydantic · PostgreSQL / pgvector · SQLAlchemy · pandas · NumPy · R</dd>
+      <dt>Frontend and infra</dt>
+      <dd>TypeScript · Next.js · React · Docker · GitHub Actions · Playwright · Linux</dd>
+    </dl>
+  </section>
+
+  <hr>
+
+  <section id="contact" class="block">
+    <h3>Contact</h3>
+    <p>The best way to reach me is on <a href="https://www.linkedin.com/in/taksh-pathak">LinkedIn</a>.
+    My code is on <a href="https://github.com/taksh1205">GitHub</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="icons">
+    <a href="https://github.com/taksh1205" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/taksh-pathak" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>
+    </a>
+  </div>
+  <p class="copy">© Taksh Pathak · <a href="https://taksh1205.github.io/">taksh1205.github.io</a></p>
+</footer>
+</body>
+</html>
