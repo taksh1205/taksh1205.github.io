@@ -68,14 +68,31 @@
         <h4><a href="https://github.com/taksh1205/heartstrings-ai">HeartStrings</a></h4>
         <span class="when">Founder</span>
       </div>
-      <p>A local-first AI platform for family memories. Grandparents can answer an interviewer out
-      loud; Whisper transcribes locally in the background; a Memory Companion answers only with
-      quotations from what the family said, and each quote can play the exact seconds it came from.
-      Public memorial pages behind a QR code.</p>
-      <p class="result">On a frozen held-out set of 79 unseen questions: <strong>90% correct</strong>
-      with a 4-bit Qwen3-4B on CPU (from 70% in the previous release), declining 25 of 27 unanswerable
-      questions. 200 tests on SQLite and PostgreSQL; real models verified in CI.</p>
-      <p class="tags">FastAPI · PyTorch · Faster-Whisper · CLIP · cross-encoders · llama.cpp · pgvector · React</p>
+      <p class="summary">A place where families keep the stories of the people they love, and can ask about them years later.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>When a grandparent passes away, many of their stories go with them. HeartStrings helps a family
+        record those stories while they still can, and lets the next generation ask questions like
+        “Where was Nani born?” The hard part: an AI must never make up a memory about a real person.</dd>
+        <dt>What it does</dt>
+        <dd><strong>StoryGuide</strong> interviews the family about someone’s life, one question at a time, and the
+        grandparent can simply answer out loud. A <strong>memory vault</strong> keeps photos, letters, recordings and
+        videos, and turns recordings and scanned documents into searchable text. The <strong>Memory Companion</strong>
+        answers questions only by quoting what the family actually said, and plays the exact seconds of a
+        recording a quote came from. When the archive doesn’t say, it says so; when relatives remember
+        something differently, it shows both. Each story can have a public memorial page that opens from a
+        QR code.</dd>
+        <dt>How it works</dt>
+        <dd>Everything runs on the family’s own computer, so private memories are never sent to an AI company.
+        Speech recognition (Whisper) transcribes recordings, an image model (CLIP) makes photos searchable,
+        and smaller AI models find and check the sentence that answers a question. A local language model
+        can judge that evidence but is never allowed to write the answer itself.</dd>
+        <dt>What I found</dt>
+        <dd>On 79 questions it had never seen before, including trick questions the archive cannot answer, it
+        answered <strong>90% correctly</strong> and declined <strong>25 of 27</strong> unanswerable questions
+        instead of guessing.</dd>
+      </dl>
+      <p class="tags">Python · FastAPI · PyTorch · Whisper · CLIP · React · PostgreSQL · <a href="https://github.com/taksh1205/heartstrings-ai">View the code</a></p>
     </article>
 
     <article class="project">
@@ -83,35 +100,81 @@
         <h4><a href="https://github.com/taksh1205/agentos">AgentOS</a></h4>
         <span class="when">Personal project</span>
       </div>
-      <p>A five-agent LangGraph system (planner, research, data, action, verifier) over 11 MCP tools,
-      with pgvector RAG and human approvals bound to a digest of exactly what will be written.</p>
-      <p class="result">A 4-bit <strong>Qwen3-4B on CPU matched GPT-4.1-mini (83.3% each)</strong> on a
-      frozen held-out benchmark; <strong>0 unapproved writes in 333 live runs</strong>.</p>
-      <p class="tags">LangGraph · MCP · RAG · FastAPI · pgvector · LLM evaluation</p>
+      <p class="summary">A team of AI agents that works with business data but cannot invent numbers or act without permission.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>AI agents tend to fail in real use in three ways: they make up numbers, they quote sources that don’t
+        say what they claim, and they take actions nobody approved. I wanted to show an agent can be useful
+        without doing any of these.</dd>
+        <dt>What it does</dt>
+        <dd>You give it a business request, such as “find the overdue invoices and draft a reminder email.” Five
+        specialised agents split the work: a planner, a researcher, a data analyst, an action agent and a
+        verifier. Together they search company documents and policies, run the calculations and prepare
+        actions such as reports and email drafts. Emails are only drafted, never sent automatically.</dd>
+        <dt>How it works</dt>
+        <dd>The AI decides <em>what</em> to do; ordinary code handles everything that must be exactly right. Every
+        number is recalculated from the original data, every quote is checked word for word against its
+        document, and any change waits until a person approves exactly that action.</dd>
+        <dt>What I found</dt>
+        <dd>In <strong>333 real runs, nothing happened without approval</strong>. A small, free model running on a
+        laptop processor scored the same as OpenAI’s GPT-4.1-mini (<strong>83%</strong>) on 12 tasks it had
+        never seen.</dd>
+      </dl>
+      <p class="tags">Python · LangGraph · RAG · FastAPI · PostgreSQL · Next.js · <a href="https://github.com/taksh1205/agentos">View the code</a></p>
     </article>
 
     <article class="project">
       <div class="project-head">
         <h4><a href="https://github.com/taksh1205/easy-route-auto-ai">Easy Route Auto AI</a></h4>
-        <span class="when">Internship project</span>
+        <span class="when">Internship · May–Aug 2025</span>
       </div>
-      <p>An LLM car-rental assistant where the model proposes a typed plan and the server decides:
-      constraint reconciliation, cited retrieval over policy documents, transactional bookings.</p>
-      <p class="result">Live planner <strong>11/11</strong> on the frozen release set;
-      <strong>0 unsafe outcomes</strong> across all evaluation suites.</p>
-      <p class="tags">LLM planning · Hybrid retrieval · FastAPI · Evaluation</p>
+      <p class="summary">A chat assistant that lets customers find and reserve a rental car in plain English, without booking the wrong car.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>Easy Route Auto, a car-rental company in the Phoenix area, wanted customers to find and reserve cars by
+        chatting instead of waiting for staff, without the AI ever quoting a wrong price or booking the wrong car.</dd>
+        <dt>What it does</dt>
+        <dd>Customers search the fleet (“seven-seat SUV in Tempe under $950 a month”), compare cars, ask policy
+        questions about deposits or mileage, and request a reservation. Staff follow the conversations and
+        approve bookings from a dashboard.</dd>
+        <dt>How it works</dt>
+        <dd>The AI turns each message into a structured plan, and the server checks that plan against what the
+        customer actually asked for and against the real database. Policy answers cite the document they come
+        from. If no car fits, it says so instead of quietly loosening the customer’s requirements, and nothing
+        is booked without the customer’s request and a staff approval.</dd>
+        <dt>What I found</dt>
+        <dd>The final version passed <strong>all 11</strong> test conversations it had not seen before, with
+        <strong>zero unsafe outcomes</strong>: no wrong bookings and no silently changed requirements. (The
+        public version uses made-up data.)</dd>
+      </dl>
+      <p class="tags">Python · FastAPI · RAG · PostgreSQL · Next.js · Docker · <a href="https://github.com/taksh1205/easy-route-auto-ai">View the code</a></p>
     </article>
 
     <article class="project">
       <div class="project-head">
         <h4><a href="https://github.com/taksh1205/robosentinel-ai">RoboSentinel AI</a></h4>
-        <span class="when">Research platform</span>
+        <span class="when">ASU research</span>
       </div>
-      <p>Anomaly detection for robot video: neural visual memory, CNN review and conformal
-      calibration, with timestamped evidence for every flag.</p>
-      <p class="result">Reviewed <strong>40/40</strong> represented anomalies while reviewing only 2 of
-      40 normal frames; failure cases (unfamiliar shapes) are reported, not hidden.</p>
-      <p class="tags">PyTorch · OpenCV · Computer vision · Conformal prediction</p>
+      <p class="summary">Watches robot camera video and points a person to the moments that look wrong, with evidence.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>When a robot’s camera sees something unusual, the person reviewing it needs to know <em>when</em> it
+        happened, <em>why</em> it was flagged and <em>how sure</em> the system is. This grew out of my
+        undergraduate research at ASU on detecting anomalies in robot video.</dd>
+        <dt>What it does</dt>
+        <dd>It goes through robot video and flags the moments that look abnormal. For each one it gives a
+        timestamp, the evidence behind the flag and a confidence score, so a reviewer only looks at what
+        matters instead of watching hours of footage.</dd>
+        <dt>How it works</dt>
+        <dd>A neural network learns what “normal” looks like, and frames that are far from anything normal get
+        flagged. A second model checks for known kinds of problems, and statistical calibration sets how
+        many false alarms to expect.</dd>
+        <dt>What I found</dt>
+        <dd>On test videos it caught <strong>all 40</strong> anomalies of known types while flagging only
+        <strong>2 of 40</strong> normal frames. It missed kinds of anomaly it had never seen before; that
+        result is reported openly. It was tested on generated video, not on a real robot.</dd>
+      </dl>
+      <p class="tags">Python · PyTorch · OpenCV · Computer vision · <a href="https://github.com/taksh1205/robosentinel-ai">View the code</a></p>
     </article>
 
     <article class="project">
@@ -119,9 +182,25 @@
         <h4><a href="https://github.com/taksh1205/avatar-computer-vision">Avatar Vision</a></h4>
         <span class="when">ASU research</span>
       </div>
-      <p>Computer-vision feature engineering and research-data integrity tooling for a human–robot
-      interaction study, with provenance audits and CI on Python 3.11–3.13.</p>
-      <p class="tags">OpenCV · Python · Research data engineering</p>
+      <p class="summary">Measures what robot avatars look like, so researchers can study which ones people choose and why.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>An ASU study asked whether the way a robot’s on-screen avatar looks affects which avatar people
+        pick. Answering that requires linking every choice to the exact image the participant saw.</dd>
+        <dt>What it does</dt>
+        <dd>It measures each avatar image (colour, brightness, contrast, texture and symmetry) and connects
+        those measurements to each participant’s session and choices, producing a clean dataset for
+        statistical analysis in R.</dd>
+        <dt>How it works</dt>
+        <dd>Image features are measured with OpenCV. Automated checks confirm that every session matches the
+        right participant and image, and the analysis is blocked when data is missing or mismatched
+        instead of being filled in with guesses.</dd>
+        <dt>What I found</dt>
+        <dd>It audited <strong>190</strong> participant records against <strong>384</strong> avatar designs and
+        flagged 8 uncertain session matches for human review rather than hiding them. Participant data stays
+        private; the public code is tested with synthetic data.</dd>
+      </dl>
+      <p class="tags">Python · OpenCV · pandas · R · <a href="https://github.com/taksh1205/avatar-computer-vision">View the code</a></p>
     </article>
 
     <p class="more"><a class="button" href="https://github.com/taksh1205?tab=repositories">All repositories</a></p>
@@ -134,16 +213,18 @@
     <ul class="timeline">
       <li>
         <div class="row"><strong>Undergraduate Research Assistant</strong><span class="org">Arizona State University</span></div>
-        <p>Vision-language-model analysis of perception failures for an autonomous delivery robot;
-        computer-vision feature pipelines for human–robot interaction research.</p>
+        <p>Used vision-language AI models to study why an autonomous delivery robot misreads what it sees,
+        and built computer-vision pipelines for a human–robot interaction study.</p>
       </li>
       <li>
-        <div class="row"><strong>AI Intern</strong><span class="org">Easy Route Auto · Tempe, AZ</span></div>
-        <p>Built an LLM customer assistant with retrieval over inventory, records and scheduling.</p>
+        <div class="row"><strong>AI Intern</strong><span class="org">Easy Route Auto · Tempe, AZ · May–Aug 2025</span></div>
+        <p>Built an AI customer assistant that answered vehicle questions, recommended available cars and
+        booked appointments, connected to the company’s fleet, customer and scheduling data, plus staff
+        dashboards for conversations and bookings.</p>
       </li>
       <li>
         <div class="row"><strong>Founder</strong><span class="org">HeartStrings</span></div>
-        <p>AI digital-legacy platform: multimodal interviews and source-grounded family memory.</p>
+        <p>Building a platform that helps families record and keep the life stories of the people they love.</p>
       </li>
     </ul>
   </section>

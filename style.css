@@ -81,7 +81,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
 .project h4 { font-size: 0.95rem; font-weight: 800; }
 .project h4 a { border: 0; }
 .when, .org { font: 400 11px Raleway, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-.result { border-left: 3px solid var(--line); padding-left: 14px; }
+.summary { font-size: 1.05rem; color: var(--ink); margin-bottom: 18px !important; }
+.explain { margin: 0 0 16px; display: grid; grid-template-columns: 130px 1fr; gap: 12px 24px; }
+.explain dt { font: 600 11px Raleway, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); padding-top: 6px; }
+.explain dd { margin: 0; }
 .tags { font-size: 0.9rem; color: var(--muted); }
 .more { margin-top: 28px; }
 .button {
@@ -122,6 +125,8 @@ footer::before { content: ""; display: block; border-top: 1px solid var(--line);
   .project { padding: 22px 20px 6px; }
   hr { margin: 36px 0; }
   .skills { grid-template-columns: 1fr; gap: 4px; }
+  .explain { grid-template-columns: 1fr; gap: 2px; }
+  .explain dd { margin-bottom: 12px; }
   .skills dd { margin-bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
