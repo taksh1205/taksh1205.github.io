@@ -2,469 +2,305 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taksh Pathak</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Taksh Pathak: AI engineer building LLM agents, RAG and computer vision systems that can be measured and trusted.">
+<meta name="description" content="Taksh Pathak: Computer Science at Arizona State University. Projects, experience and skills.">
+<meta property="og:title" content="Taksh Pathak">
+<meta property="og:description" content="Computer Science at Arizona State University. Projects, experience and skills.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taksh1205.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%233c3b3b'/><text x='32' y='41' font-family='Arial' font-size='24' font-weight='700' fill='white' text-anchor='middle'>TP</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: an engineer's evaluation report. Hero thesis + a live "readout" panel,
-   then three design rules, project dossiers each closing with measured results, timeline, stack. */
-:root{
-  --bg:#f3f5f4; --surface:#ffffff; --sunken:#e8ecea; --ink:#101614; --muted:#4f5b57; --faint:#7d8884;
-  --line:#d3dad7; --accent:#1f45d1; --accent-soft:#e3e9ff; --pass:#0f7a4c; --pass-soft:#dff2e8; --note:#8a5a00; --note-soft:#fbefd6;
-  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --radius:14px;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0c100f; --surface:#141a18; --sunken:#1b2220; --ink:#e9efec; --muted:#a3b0ab; --faint:#7a8782;
-  --line:#2a3330; --accent:#8fa4ff; --accent-soft:#1a2347; --pass:#5fd39b; --pass-soft:#11291e; --note:#f0c06a; --note-soft:#2b2210; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0c100f; --surface:#141a18; --sunken:#1b2220; --ink:#e9efec; --muted:#a3b0ab; --faint:#7a8782;
-  --line:#2a3330; --accent:#8fa4ff; --accent-soft:#1a2347; --pass:#5fd39b; --pass-soft:#11291e; --note:#f0c06a; --note-soft:#2b2210; color-scheme:dark}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
-p{margin:0}
-.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.mono{font-family:var(--mono)}
-
-/* nav */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
-.nav{position:sticky;top:env(safe-area-inset-top, 0px);z-index:9;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.brand{font-family:var(--display);font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.brand span{color:var(--accent)}
-.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
-.nav ul a{color:var(--muted);text-decoration:none}
-.nav ul a:hover{color:var(--ink)}
-@media (max-width:720px){.nav ul{display:none}}
-
-/* hero */
-.hero{padding-block:72px 56px}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero-grid>*{min-width:0}
-.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;letter-spacing:-.035em;margin-top:14px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.lede{font-size:20px;color:var(--muted);max-width:34ch;margin-top:22px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;color:var(--muted)}
-.meta span::before{content:"▸ ";color:var(--accent)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
-.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn svg{width:18px;height:18px;fill:currentColor}
-
-.readout{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;font-family:var(--mono);box-shadow:0 24px 60px -36px rgba(16,22,20,.45)}
-.readout-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);padding-bottom:14px;border-bottom:1px dashed var(--line)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pass);margin-right:8px;animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.metric{display:grid;grid-template-columns:118px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:baseline}
-.metric:last-of-type{border-bottom:0}
-.metric b{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.metric small{font-size:13px;color:var(--muted);line-height:1.45}
-.metric .src{grid-column:2;font-size:11.5px;color:var(--faint)}
-.readout-foot{font-size:11.5px;color:var(--faint);margin-top:6px;line-height:1.5}
-
-/* sections */
-section.block{padding-block:64px;border-top:1px solid var(--line)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:34px}
-.sec-head h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;letter-spacing:-.025em;margin-top:8px}
-.sec-head p{color:var(--muted);max-width:46ch}
-
-/* rules */
-.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.rule{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.rule q{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.01em;quotes:none}
-.rule p{color:var(--muted);font-size:15.5px}
-.rule .from{margin-top:auto;font-family:var(--mono);font-size:12.5px;color:var(--accent)}
-
-/* projects */
-.projects{display:flex;flex-direction:column;gap:26px}
-.proj{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
-.proj>*{min-width:0}
-.proj-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.tag{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--sunken);color:var(--muted);white-space:nowrap}
-.tag.role{background:var(--accent-soft);color:var(--accent)}
-.proj h3{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin-top:12px}
-.proj .one{font-size:18px;margin-top:10px}
-.proj ul{margin:16px 0 0;padding-left:20px;color:var(--muted);font-size:15.5px;display:grid;gap:6px}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.links a{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;padding:9px 14px;border-radius:10px;border:1px solid var(--line);color:var(--ink)}
-.links a.live{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.links svg{width:16px;height:16px;fill:currentColor}
-
-.results{background:var(--sunken);border-radius:12px;padding:18px;font-family:var(--mono);font-size:13.5px;align-self:start}
-.results h4{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.res{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
-.res:first-of-type{border-top:0}
-.res .v{font-weight:500;color:var(--pass);font-variant-numeric:tabular-nums;white-space:nowrap}
-.res .v.limit{color:var(--note)}
-.res .k{color:var(--ink);line-height:1.45}
-.note{margin-top:12px;font-size:12px;line-height:1.5;color:var(--note);background:var(--note-soft);padding:9px 11px;border-radius:8px}
-
-/* experience */
-.timeline{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
-.job{position:relative;padding:0 0 30px 28px}
-.job::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-.job:last-child{padding-bottom:0}
-.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
-.job h3{font-size:22px;font-weight:700}
-.job .org{color:var(--accent);font-weight:600}
-.job .when{font-family:var(--mono);font-size:13px;color:var(--faint)}
-.job p{color:var(--muted);margin-top:8px;max-width:72ch;font-size:16px}
-.job .rel{margin-top:10px;font-size:14px}
-.job-list{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:16px;display:grid;gap:6px;max-width:72ch}
-.job-list b{color:var(--ink);font-weight:600}
-
-/* skills + edu */
-.two{display:grid;grid-template-columns:1.4fr .6fr;gap:22px}
-.two>*{min-width:0}
-.skills{display:grid;gap:18px}
-.skill-row h4{margin:0 0 8px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-size:14.5px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-.edu{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px}
-.edu .eyebrow{color:color-mix(in srgb, var(--bg) 70%, transparent)}
-.edu h3{font-size:28px;font-weight:800}
-.edu p{color:color-mix(in srgb, var(--bg) 80%, transparent);font-size:15.5px}
-.edu .big{font-family:var(--display);font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:auto}
-
-/* contact */
-.contact{padding-block:72px 56px;border-top:1px solid var(--line)}
-.contact h2{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.03em;max-width:16ch}
-.contact p{color:var(--muted);margin-top:16px;max-width:52ch;font-size:18px}
-.reach{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:560px}
-.reach+.reach{margin-top:10px}
-.reach-label{min-width:52px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.reach-val{font-family:var(--mono);font-size:17px;color:var(--ink);text-decoration:none;user-select:all;word-break:break-all}
-.copy{margin-left:auto;font:600 14px var(--body);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--sunken);color:var(--ink);cursor:pointer}
-footer{padding-block:26px;border-top:1px solid var(--line);font-size:13.5px;color:var(--faint)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-
-@media (max-width:900px){
-  .hero-grid,.proj,.two{grid-template-columns:1fr}
-  .rules{grid-template-columns:1fr}
-  .hero{padding-block:44px 40px}
-  .proj{padding:22px}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top">taksh<span>.</span>pathak</a>
-    <ul>
-      <li><a href="#principles">Principles</a></li>
-      <li><a href="#work">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+<header class="nav">
+  <a class="brand" href="#top">Taksh Pathak</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
 
 <main id="top">
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">AI engineer · LLM agents · RAG · evaluation · computer vision</p>
-        <h1>Taksh Pathak builds AI you can <em>measure</em> and trust.</h1>
-        <p class="lede">I design LLM systems where the model proposes, deterministic code decides, and every claim is backed by a held-out evaluation.</p>
-        <div class="meta">
-          <span>B.S. Computer Science, Arizona State University, 2027</span>
-          <span>Tempe, Arizona</span>
-        </div>
-        <div class="cta">
-          <a class="btn primary" href="https://github.com/taksh1205" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            github.com/taksh1205
-          </a>
-          <a class="btn" href="https://www.linkedin.com/in/taksh-pathak" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
-          <a class="btn" href="#work">See the projects ↓</a>
-        </div>
-      </div>
-
-      <aside class="readout" aria-label="Selected measured results">
-        <div class="readout-head"><span><span class="dot" aria-hidden="true"></span>eval readout</span><span>frozen, held-out sets</span></div>
-        <div class="metric"><b>0</b><small>unapproved writes in 333 live agent runs</small><span class="src">AgentOS</span></div>
-        <div class="metric"><b>83.3%</b><small>4-bit Qwen3-4B on a laptop CPU matched GPT-4.1-mini (pass@1, 12 unseen tasks)</small><span class="src">AgentOS</span></div>
-        <div class="metric"><b>11/11</b><small>live planner on the frozen release set, with 0 unsafe outcomes</small><span class="src">Easy Route Auto AI</span></div>
-        <div class="metric"><b>89.9%</b><small>overall on a 79-question held-out memory set with abstention traps</small><span class="src">HeartStrings</span></div>
-        <p class="readout-foot">Small, author-built evaluation sets on synthetic data. Each repo documents its method and limits.</p>
-      </aside>
+  <section class="card intro">
+    <div class="intro-head">
+      <h1>Hi, I'm Taksh</h1>
+      <p class="kicker">Computer Science · Arizona State University</p>
     </div>
-  </header>
-
-  <section class="block" id="principles">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">How I build</p><h2>Three rules every project follows</h2></div>
-        <p>Language models are good at choosing. Code is good at checking. My systems keep those jobs apart.</p>
-      </div>
-      <div class="rules">
-        <article class="rule">
-          <q>The model proposes. The server decides.</q>
-          <p>The LLM drafts a typed plan. Server code reconciles it with what the customer actually said, prices in integer cents, and refuses to relax a constraint silently.</p>
-          <span class="from">→ Easy Route Auto AI</span>
-        </article>
-        <article class="rule">
-          <q>Every write waits for a human.</q>
-          <p>Actions are bound to a SHA-256 digest of their exact arguments. Nothing runs until an approver signs that digest, and replays are idempotent.</p>
-          <span class="from">→ AgentOS</span>
-        </article>
-        <article class="rule">
-          <q>The AI never writes a memory.</q>
-          <p>It may find, rank and judge what a family wrote, but every answer quotes its source with character offsets, or says the archive doesn’t know.</p>
-          <span class="from">→ HeartStrings</span>
-        </article>
-      </div>
+    <div class="intro-body">
+      <p>Welcome to my website. Read a little <a href="#about">about me</a>, look through my
+      <a href="#projects">projects</a> and <a href="#experience">experience</a>, or
+      <a href="#contact">get in touch</a>.</p>
     </div>
   </section>
 
-  <section class="block" id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Selected work · 5 projects</p><h2>Projects, with the numbers</h2></div>
-        <p>Each project ships with tests, CI and a frozen evaluation, and says plainly what it has not proven yet.</p>
-      </div>
+  <hr>
 
-      <div class="projects">
-
-        <article class="proj">
-          <div>
-            <div class="proj-top"><span class="tag role">Multi-agent system</span><span class="tag">MIT</span><span class="tag">Python</span></div>
-            <h3>AgentOS</h3>
-            <p class="one">A five-agent LLM system with verified tool use, human-approved actions and a frozen live evaluation.</p>
-            <ul>
-              <li>Planner, research, data, action and verifier agents on LangGraph, with a typed DAG the host checks for cycles, unknown tools and unrequested writes.</li>
-              <li>Data agents recompute every number from source rows before a model sees it.</li>
-              <li>An MCP stdio server exposes 11 allowlisted tools; RAG runs on pgvector.</li>
-              <li>A “constrained” planner profile lets small local models run the same workflow.</li>
-            </ul>
-            <div class="stack"><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">FastAPI</span><span class="tag">Next.js 15</span><span class="tag">PostgreSQL + pgvector</span><span class="tag">Docker</span></div>
-            <div class="links">
-              <a href="https://github.com/taksh1205/agentos" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>taksh1205/agentos</a>
-            </div>
-          </div>
-          <div class="results">
-            <h4>Measured</h4>
-            <div class="res"><span class="v">83.3%</span><span class="k">pass@1 for 4-bit Qwen3-4B on CPU, equal to GPT-4.1-mini (12 unseen tasks, 36 runs each)</span></div>
-            <div class="res"><span class="v">0</span><span class="k">unapproved writes across 333 runs on two frozen sets</span></div>
-            <div class="res"><span class="v">1.000</span><span class="k">Recall@5 for MiniLM dense retrieval on 14 held-out queries (BM25: 0.679)</span></div>
-            <div class="res"><span class="v">41.7%→</span><span class="k">score on the first frozen set before the fixes it motivated</span></div>
-            <div class="res"><span class="v">175</span><span class="k">backend tests, plus a Chromium end-to-end approval journey</span></div>
-            <p class="note">All data is synthetic, and the live evaluation is small and author-labeled. It is not a general accuracy estimate.</p>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div>
-            <div class="proj-top"><span class="tag role">Internship · production pattern</span><span class="tag">MIT</span><span class="tag">Python</span></div>
-            <h3>Easy Route Auto AI</h3>
-            <p class="one">An LLM car-rental assistant where the model proposes and the server decides.</p>
-            <ul>
-              <li>Constraint reconciliation: what the customer said overrides the planner, and strict budgets become integer-cent ceilings.</li>
-              <li>Cited policy answers from hybrid retrieval (MiniLM + FAISS, BM25, RRF), or escalation to staff.</li>
-              <li>Nothing is booked without a complete customer command and staff approval; ambiguous requests write nothing.</li>
-              <li>A transactional ledger moves quoted → pending → confirmed, one row per vehicle-night.</li>
-            </ul>
-            <div class="stack"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Alembic</span><span class="tag">FAISS</span><span class="tag">BM25</span><span class="tag">OpenAI / Anthropic</span><span class="tag">Next.js</span></div>
-            <div class="links">
-              <a href="https://github.com/taksh1205/easy-route-auto-ai" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>taksh1205/easy-route-auto-ai</a>
-            </div>
-          </div>
-          <div class="results">
-            <h4>Measured</h4>
-            <div class="res"><span class="v">11/11</span><span class="k">live planner scenarios on the frozen release set in v0.6.1 (2 of 2 runs), vs. 5/11 offline</span></div>
-            <div class="res"><span class="v">0 · 0 · 0</span><span class="k">unintended writes, silent constraint relaxations, constraint-violating vehicles</span></div>
-            <div class="res"><span class="v">29/29</span><span class="k">rental regression scenarios (85/85 steps)</span></div>
-            <div class="res"><span class="v">1.000</span><span class="k">Recall@3 with a cross-encoder reranker on 32 questions; kept off by default for latency (154.7 ms vs 7.6 ms p50)</span></div>
-            <p class="note">Built from my Easy Route Auto internship work, on a synthetic dataset. PostgreSQL stands in for the production rental system; no live customer records.</p>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div>
-            <div class="proj-top"><span class="tag role">Founder project</span><span class="tag">Local-first</span><span class="tag">Python</span></div>
-            <h3>HeartStrings</h3>
-            <p class="one">Local-first AI for family memories: an interviewer grandparents can talk to, and a companion that answers only from the archive.</p>
-            <ul>
-              <li>StoryGuide runs a 15-topic oral-history interview, typed or spoken, transcribed locally with Faster-Whisper.</li>
-              <li>The Memory Vault indexes photos, PDFs, scans, recordings and video; conflicting accounts go to the family for review.</li>
-              <li>The Memory Companion answers with quotations and character offsets, or says “not in the archive”.</li>
-              <li>A QR-linked memorial page answers public questions with no LLM on the public path.</li>
-            </ul>
-            <div class="stack"><span class="tag">llama.cpp · Qwen3-4B</span><span class="tag">Faster-Whisper</span><span class="tag">CLIP</span><span class="tag">pgvector</span><span class="tag">FastAPI</span><span class="tag">React 19</span></div>
-            <div class="links">
-              <a href="https://github.com/taksh1205/heartstrings-ai" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>taksh1205/heartstrings-ai</a>
-            </div>
-          </div>
-          <div class="results">
-            <h4>Measured</h4>
-            <div class="res"><span class="v">89.9%</span><span class="k">overall on held-out set v5 (79 questions, 16 abstention traps), with a local Qwen3-4B judge on CPU</span></div>
-            <div class="res"><span class="v">69.6%→</span><span class="k">the same setup’s score on the previous version (v0.20), before the v0.21 fixes</span></div>
-            <div class="res"><span class="v">10/10</span><span class="k">“wrong family member” traps answered correctly</span></div>
-            <div class="res"><span class="v">200</span><span class="k">tests, plus 11/11 Docker HTTP acceptance checks</span></div>
-            <p class="note">Evaluation archives are small and fictional; speech was tested on a synthetic voice. Not production-ready.</p>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div>
-            <div class="proj-top"><span class="tag role">Research · computer vision</span><span class="tag">Live demo</span><span class="tag">PyTorch</span></div>
-            <h3>RoboSentinel AI</h3>
-            <p class="one">Offline robot-video anomaly detection that returns timestamped evidence for a human reviewer.</p>
-            <ul>
-              <li>Combines learned embeddings, nearest-normal retrieval, a supervised CNN and motion tracking.</li>
-              <li>Conformal calibration sets a two-channel review budget for novel and known anomaly types.</li>
-              <li>Saved model bundles in plain NumPy format, a video-inference CLI with JSON evidence, and an interactive HTML workbench.</li>
-              <li>Extends my undergraduate research implementation, inspired by Dr. Victor Benjamin’s work.</li>
-            </ul>
-            <div class="stack"><span class="tag">PyTorch</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">Conformal prediction</span><span class="tag">GitHub Actions</span></div>
-            <div class="links">
-              <a class="live" href="https://taksh1205.github.io/robosentinel-ai/" target="_blank" rel="noopener">Open the live workbench ↗</a>
-              <a href="https://github.com/taksh1205/robosentinel-ai" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>taksh1205/robosentinel-ai</a>
-            </div>
-          </div>
-          <div class="results">
-            <h4>Measured</h4>
-            <div class="res"><span class="v">40/40</span><span class="k">represented anomalies sent for review, at a cost of 2/40 normal frames</span></div>
-            <div class="res"><span class="v">100%</span><span class="k">recall held under lighting and blur stress tests</span></div>
-            <div class="res"><span class="v limit">0%</span><span class="k">recall on unfamiliar anomaly shapes: a documented limit, not hidden</span></div>
-            <div class="res"><span class="v">12/12</span><span class="k">end-to-end stages in one CPU run; 70 tests + 4 subtests</span></div>
-            <p class="note">All results use generated inputs, not real robot footage. Not a validated robot safety system.</p>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div>
-            <div class="proj-top"><span class="tag role">Undergraduate research · ASU</span><span class="tag">Data engineering</span><span class="tag">Python · R</span></div>
-            <h3>Avatar Vision</h3>
-            <p class="one">Computer vision and research data engineering for studying how robot avatar design shapes participants’ choices.</p>
-            <ul>
-              <li>OpenCV feature extraction for colour, brightness, contrast, entropy, edges, texture and symmetry, with no demographic prediction.</li>
-              <li>Composite-key audits, catalog coverage checks and condition-aware joins that keep no-avatar conditions and missing selections.</li>
-              <li>Historical notebooks and R analysis kept separate and labelled exploratory.</li>
-            </ul>
-            <div class="stack"><span class="tag">OpenCV</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Jupyter</span><span class="tag">R Markdown</span></div>
-            <div class="links">
-              <a href="https://github.com/taksh1205/avatar-computer-vision" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>taksh1205/avatar-computer-vision</a>
-            </div>
-          </div>
-          <div class="results">
-            <h4>Measured</h4>
-            <div class="res"><span class="v">384</span><span class="k">avatar design variants catalogued, 26 fields each</span></div>
-            <div class="res"><span class="v">190</span><span class="k">participant records audited; 182 sessions matched, 7 flagged for review</span></div>
-            <div class="res"><span class="v">3/3</span><span class="k">CI jobs passing on Python 3.11, 3.12 and 3.13</span></div>
-            <p class="note">Participant data is not public; tests and the demo use synthetic records. Published with permission.</p>
-          </div>
-        </article>
-
-      </div>
-    </div>
+  <section class="profile" aria-label="Profile">
+    <div class="avatar" aria-hidden="true">TP</div>
+    <h2 class="name">Taksh Pathak</h2>
+    <p class="role">Computer Science · Arizona State University</p>
+    <p class="meta">B.S. 2027 · Tempe, Arizona</p>
   </section>
 
-  <section class="block" id="experience">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Experience</p><h2>Where I’ve worked</h2></div>
-      </div>
-      <div class="timeline">
-        <div class="job">
-          <div class="job-head"><h3>Capstone engineer · <span class="org">DigiClips (ASU Capstone)</span></h3><span class="when">Fall 2026</span></div>
-          <p>Five-person deployment team for a media-monitoring platform on AWS Lightsail, working with industry sponsors across 5 Scrum sprints. Sponsor code is private.</p>
-          <ul class="job-list">
-            <li><b>I owned email reliability:</b> audited every Amazon SES identity across two AWS regions (57 active in N. Virginia, 11 left over in Oregon), traced missing user emails to the account still running in the SES sandbox, confirmed the sender with a test send, and presented the fix plan to the sponsors.</li>
-            <li><b>I also</b> reviewed the SES verification script’s validation and dry-run safety, coordinated repository access and work with other capstone teams, and wrote the semester progress report.</li>
-            <li><b>Team delivered</b> a verified production build, read-only pre-deployment checks, a registration-email bug fix with unit tests, a GitHub branching guide for all capstone teams, and a rollback-ready deployment plan.</li>
-          </ul>
-          <p class="rel mono">AWS SES · CloudShell · Lightsail · Angular · Node.js · Scrum</p>
-        </div>
-        <div class="job">
-          <div class="job-head"><h3>Undergraduate Research Assistant · <span class="org">Arizona State University</span></h3><span class="when">Research</span></div>
-          <p>VLM-based perception-failure analysis for an autonomous delivery robot, and computer-vision feature pipelines for human-robot interaction research.</p>
-          <p class="rel">Related: <a href="https://github.com/taksh1205/robosentinel-ai" target="_blank" rel="noopener">robosentinel-ai</a> · <a href="https://github.com/taksh1205/avatar-computer-vision" target="_blank" rel="noopener">avatar-computer-vision</a></p>
-        </div>
-        <div class="job">
-          <div class="job-head"><h3>AI Intern, Generative AI &amp; LLM Applications · <span class="org">Easy Route Auto</span></h3><span class="when">May – Aug 2025 · Tempe, AZ</span></div>
-          <p>Built an LLM customer assistant with retrieval over vehicle inventory, customer records and appointment scheduling.</p>
-          <p class="rel">Related: <a href="https://github.com/taksh1205/easy-route-auto-ai" target="_blank" rel="noopener">easy-route-auto-ai</a></p>
-        </div>
-        <div class="job">
-          <div class="job-head"><h3>Founder · <span class="org">HeartStrings</span></h3><span class="when">Ongoing</span></div>
-          <p>An AI digital-legacy platform with multimodal interviews and source-grounded memory, started so families don’t lose the voices and stories of the people they love.</p>
-          <p class="rel">Related: <a href="https://github.com/taksh1205/heartstrings-ai" target="_blank" rel="noopener">heartstrings-ai</a></p>
-        </div>
-      </div>
-    </div>
+  <hr>
+
+  <section id="about" class="block">
+    <h3>About</h3>
+    <p>I'm a Computer Science student at <strong>Arizona State University</strong> (B.S. 2027).</p>
+    <p>I've built LLM agents, retrieval (RAG) systems, speech and computer-vision pipelines, and the
+    backends and web apps around them, with Python, PyTorch, FastAPI, PostgreSQL and React. I've done
+    AI work in an internship and in research at ASU, and I founded
+    <a href="https://github.com/taksh1205/heartstrings-ai">HeartStrings</a>, a full-stack AI platform for
+    preserving family memories. Every project below has tests, CI and code you can run.</p>
+    <p class="focus">AI engineering · Machine learning · LLMs and RAG · Computer vision · Backend and full-stack</p>
   </section>
 
-  <section class="block" id="skills">
-    <div class="wrap two">
-      <div>
-        <div class="sec-head"><div><p class="eyebrow">Toolbox</p><h2>Skills</h2></div></div>
-        <div class="skills">
-          <div class="skill-row"><h4>AI / ML</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">Hugging Face Transformers</span><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">MCP</span><span class="chip">OpenAI &amp; Anthropic APIs</span><span class="chip">llama.cpp</span><span class="chip">sentence-transformers</span><span class="chip">FAISS</span><span class="chip">OpenCV</span><span class="chip">LLaVA-OneVision</span><span class="chip">Qwen</span><span class="chip">Whisper</span></div></div>
-          <div class="skill-row"><h4>Backend &amp; data</h4><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Pydantic</span><span class="chip">PostgreSQL / pgvector</span><span class="chip">SQLAlchemy</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">R</span></div></div>
-          <div class="skill-row"><h4>Frontend &amp; infra</h4><div class="chips"><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Playwright</span><span class="chip">Linux</span><span class="chip">AWS (SES, Lightsail)</span></div></div>
-          <div class="skill-row"><h4>Evaluation practice</h4><div class="chips"><span class="chip">Frozen held-out sets</span><span class="chip">pass@k</span><span class="chip">Recall / nDCG / MRR</span><span class="chip">Abstention testing</span><span class="chip">Conformal calibration</span><span class="chip">CI-verified models</span></div></div>
-        </div>
+  <hr>
+
+  <section id="projects" class="block">
+    <h3>Projects</h3>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/heartstrings-ai">HeartStrings</a></h4>
+        <span class="when">Founder</span>
       </div>
-      <aside class="edu">
-        <p class="eyebrow">Education</p>
-        <h3>Arizona State University</h3>
-        <p>B.S. Computer Science<br>Ira A. Fulton Schools of Engineering<br>Tempe, Arizona</p>
-        <p class="big">2027</p>
-      </aside>
-    </div>
+      <p class="summary">A place where families keep the stories of the people they love, and can ask about them years later.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>When a grandparent passes away, many of their stories go with them. HeartStrings helps a family
+        record those stories while they still can, and lets the next generation ask questions like
+        “Where was Nani born?” The hard part: an AI must never make up a memory about a real person.</dd>
+        <dt>What it does</dt>
+        <dd><strong>StoryGuide</strong> interviews the family about someone’s life, one question at a time, and the
+        grandparent can simply answer out loud. A <strong>memory vault</strong> keeps photos, letters, recordings and
+        videos, and turns recordings and scanned documents into searchable text. The <strong>Memory Companion</strong>
+        answers questions only by quoting what the family actually said, and plays the exact seconds of a
+        recording a quote came from. When the archive doesn’t say, it says so; when relatives remember
+        something differently, it shows both. Each story can have a public memorial page that opens from a
+        QR code.</dd>
+        <dt>How it works</dt>
+        <dd>Everything runs on the family’s own computer, so private memories are never sent to an AI company.
+        Speech recognition (Whisper) transcribes recordings, an image model (CLIP) makes photos searchable,
+        and smaller AI models find and check the sentence that answers a question. A local language model
+        can judge that evidence but is never allowed to write the answer itself.</dd>
+        <dt>What I found</dt>
+        <dd>On 79 questions it had never seen before, including trick questions the archive cannot answer, it
+        answered <strong>90% correctly</strong> and declined <strong>25 of 27</strong> unanswerable questions
+        instead of guessing.</dd>
+      </dl>
+      <p class="tags">Python · FastAPI · PyTorch · Whisper · CLIP · React · PostgreSQL · <a href="https://github.com/taksh1205/heartstrings-ai">View the code</a></p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h4>DigiClips · ASU Capstone</h4>
+        <span class="when">Senior capstone · Fall 2026</span>
+      </div>
+      <p class="summary">Helping a real media company ship code safely to its live website, and finding out why new users weren’t getting their account emails.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>DigiClips records and processes TV, radio and other media and serves searchable clips to its
+        subscribers. Several ASU capstone teams build different parts of its platform, and my team is the
+        build-and-deployment team: our job is to get the other teams’ code running safely on the live site,
+        which runs on AWS. Updates had been done by hand, teams were overwriting each other’s work, and new
+        users weren’t reliably receiving their registration and approval emails.</dd>
+        <dt>What I did</dt>
+        <dd>I took ownership of the email system, which uses Amazon SES. I researched how SES works and
+        what limits it places on new accounts, reviewed our team’s script for verifying email addresses, and
+        audited every email identity the company had set up across its AWS regions, using only read-only
+        commands so the live system was never at risk.</dd>
+        <dt>What I found</dt>
+        <dd>The account was still in SES’s “sandbox” mode, which only delivers email to addresses that have
+        been verified in advance, so most new users could never receive their emails. Email had also once been
+        set up in the wrong AWS region, leaving old settings behind. I confirmed the sender worked with a test
+        email and presented the sponsors with a clear plan: request production access, clean up the old region,
+        fix the failed identities and keep everything in one region.</dd>
+        <dt>As a team</dt>
+        <dd>We built a read-only pre-deployment check, fixed a registration-email bug with tests, produced a
+        verified production build, and wrote a branching guide and a deployment plan with a way to roll back.
+        We work in Scrum sprints alongside the other capstone teams; I also coordinated with those teams and
+        wrote our progress report.</dd>
+      </dl>
+      <p class="tags">AWS (Lightsail, SES, CloudShell) · Python · Boto3 · Scrum</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/agentos">AgentOS</a></h4>
+        <span class="when">Personal project</span>
+      </div>
+      <p class="summary">A team of AI agents that works with business data but cannot invent numbers or act without permission.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>AI agents tend to fail in real use in three ways: they make up numbers, they quote sources that don’t
+        say what they claim, and they take actions nobody approved. I wanted to show an agent can be useful
+        without doing any of these.</dd>
+        <dt>What it does</dt>
+        <dd>You give it a business request, such as “find the overdue invoices and draft a reminder email.” Five
+        specialised agents split the work: a planner, a researcher, a data analyst, an action agent and a
+        verifier. Together they search company documents and policies, run the calculations and prepare
+        actions such as reports and email drafts. Emails are only drafted, never sent automatically.</dd>
+        <dt>How it works</dt>
+        <dd>The AI decides <em>what</em> to do; ordinary code handles everything that must be exactly right. Every
+        number is recalculated from the original data, every quote is checked word for word against its
+        document, and any change waits until a person approves exactly that action.</dd>
+        <dt>What I found</dt>
+        <dd>In <strong>333 real runs, nothing happened without approval</strong>. A small, free model running on a
+        laptop processor scored the same as OpenAI’s GPT-4.1-mini (<strong>83%</strong>) on 12 tasks it had
+        never seen.</dd>
+      </dl>
+      <p class="tags">Python · LangGraph · RAG · FastAPI · PostgreSQL · Next.js · <a href="https://github.com/taksh1205/agentos">View the code</a></p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/easy-route-auto-ai">Easy Route Auto AI</a></h4>
+        <span class="when">Internship · May–Aug 2025</span>
+      </div>
+      <p class="summary">A chat assistant that lets customers find and reserve a rental car in plain English, without booking the wrong car.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>Easy Route Auto, a car-rental company in the Phoenix area, wanted customers to find and reserve cars by
+        chatting instead of waiting for staff, without the AI ever quoting a wrong price or booking the wrong car.</dd>
+        <dt>What it does</dt>
+        <dd>Customers search the fleet (“seven-seat SUV in Tempe under $950 a month”), compare cars, ask policy
+        questions about deposits or mileage, and request a reservation. Staff follow the conversations and
+        approve bookings from a dashboard.</dd>
+        <dt>How it works</dt>
+        <dd>The AI turns each message into a structured plan, and the server checks that plan against what the
+        customer actually asked for and against the real database. Policy answers cite the document they come
+        from. If no car fits, it says so instead of quietly loosening the customer’s requirements, and nothing
+        is booked without the customer’s request and a staff approval.</dd>
+        <dt>What I found</dt>
+        <dd>The final version passed <strong>all 11</strong> test conversations it had not seen before, with
+        <strong>zero unsafe outcomes</strong>: no wrong bookings and no silently changed requirements. (The
+        public version uses made-up data.)</dd>
+      </dl>
+      <p class="tags">Python · FastAPI · RAG · PostgreSQL · Next.js · Docker · <a href="https://github.com/taksh1205/easy-route-auto-ai">View the code</a></p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/robosentinel-ai">RoboSentinel AI</a></h4>
+        <span class="when">ASU research</span>
+      </div>
+      <p class="summary">Watches robot camera video and points a person to the moments that look wrong, with evidence.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>When a robot’s camera sees something unusual, the person reviewing it needs to know <em>when</em> it
+        happened, <em>why</em> it was flagged and <em>how sure</em> the system is. This grew out of my
+        undergraduate research at ASU on detecting anomalies in robot video.</dd>
+        <dt>What it does</dt>
+        <dd>It goes through robot video and flags the moments that look abnormal. For each one it gives a
+        timestamp, the evidence behind the flag and a confidence score, so a reviewer only looks at what
+        matters instead of watching hours of footage.</dd>
+        <dt>How it works</dt>
+        <dd>A neural network learns what “normal” looks like, and frames that are far from anything normal get
+        flagged. A second model checks for known kinds of problems, and statistical calibration sets how
+        many false alarms to expect.</dd>
+        <dt>What I found</dt>
+        <dd>On test videos it caught <strong>all 40</strong> anomalies of known types while flagging only
+        <strong>2 of 40</strong> normal frames. It missed kinds of anomaly it had never seen before; that
+        result is reported openly. It was tested on generated video, not on a real robot.</dd>
+      </dl>
+      <p class="tags">Python · PyTorch · OpenCV · Computer vision · <a href="https://github.com/taksh1205/robosentinel-ai">View the code</a></p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <h4><a href="https://github.com/taksh1205/avatar-computer-vision">Avatar Vision</a></h4>
+        <span class="when">ASU research</span>
+      </div>
+      <p class="summary">Measures what robot avatars look like, so researchers can study which ones people choose and why.</p>
+      <dl class="explain">
+        <dt>The goal</dt>
+        <dd>An ASU study asked whether the way a robot’s on-screen avatar looks affects which avatar people
+        pick. Answering that requires linking every choice to the exact image the participant saw.</dd>
+        <dt>What it does</dt>
+        <dd>It measures each avatar image (colour, brightness, contrast, texture and symmetry) and connects
+        those measurements to each participant’s session and choices, producing a clean dataset for
+        statistical analysis in R.</dd>
+        <dt>How it works</dt>
+        <dd>Image features are measured with OpenCV. Automated checks confirm that every session matches the
+        right participant and image, and the analysis is blocked when data is missing or mismatched
+        instead of being filled in with guesses.</dd>
+        <dt>What I found</dt>
+        <dd>It audited <strong>190</strong> participant records against <strong>384</strong> avatar designs and
+        flagged 8 uncertain session matches for human review rather than hiding them. Participant data stays
+        private; the public code is tested with synthetic data.</dd>
+      </dl>
+      <p class="tags">Python · OpenCV · pandas · R · <a href="https://github.com/taksh1205/avatar-computer-vision">View the code</a></p>
+    </article>
+
+    <p class="more"><a class="button" href="https://github.com/taksh1205?tab=repositories">All repositories</a></p>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2>Let’s build AI people can rely on.</h2>
-      <p>Reach me by email or phone.</p>
-      <div class="reach">
-        <span class="reach-label">Email</span>
-        <a class="reach-val" href="mailto:pathaktaksh@gmail.com">pathaktaksh@gmail.com</a>
-        <button class="copy" type="button" data-copy="pathaktaksh@gmail.com">Copy</button>
-      </div>
-      <div class="reach">
-        <span class="reach-label">Phone</span>
-        <a class="reach-val" href="tel:+16026700959">+1 (602) 670-0959</a>
-        <button class="copy" type="button" data-copy="+1 (602) 670-0959">Copy</button>
-      </div>
-      <div class="cta">
-        <a class="btn primary" href="mailto:pathaktaksh@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/taksh-pathak" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/taksh1205" target="_blank" rel="noopener">github.com/taksh1205</a>
-      </div>
-    </div>
+  <hr>
+
+  <section id="experience" class="block">
+    <h3>Experience</h3>
+    <ul class="timeline">
+      <li>
+        <div class="row"><strong>Undergraduate Research Assistant</strong><span class="org">Arizona State University</span></div>
+        <p>Used vision-language AI models to study why an autonomous delivery robot misreads what it sees,
+        and built computer-vision pipelines for a human–robot interaction study.</p>
+      </li>
+      <li>
+        <div class="row"><strong>Capstone, Deployment Team</strong><span class="org">DigiClips · ASU · Fall 2026</span></div>
+        <p>Investigated and documented the platform’s Amazon SES email setup and helped deploy other teams’
+        code safely to the live AWS site.</p>
+      </li>
+      <li>
+        <div class="row"><strong>AI Intern</strong><span class="org">Easy Route Auto · Tempe, AZ · May–Aug 2025</span></div>
+        <p>Built an AI customer assistant that answered vehicle questions, recommended available cars and
+        booked appointments, connected to the company’s fleet, customer and scheduling data, plus staff
+        dashboards for conversations and bookings.</p>
+      </li>
+      <li>
+        <div class="row"><strong>Founder</strong><span class="org">HeartStrings</span></div>
+        <p>Building a platform that helps families record and keep the life stories of the people they love.</p>
+      </li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section id="skills" class="block">
+    <h3>Skills</h3>
+    <dl class="skills">
+      <dt>AI / ML</dt>
+      <dd>PyTorch · Hugging Face Transformers · LangGraph · LangChain · MCP · OpenAI and Anthropic APIs ·
+      llama.cpp · sentence-transformers · FAISS · OpenCV · LLaVA-OneVision · Qwen · Whisper</dd>
+      <dt>Backend and data</dt>
+      <dd>Python · FastAPI · Pydantic · PostgreSQL / pgvector · SQLAlchemy · pandas · NumPy · R</dd>
+      <dt>Frontend and infra</dt>
+      <dd>TypeScript · Next.js · React · Docker · GitHub Actions · Playwright · Linux</dd>
+    </dl>
+  </section>
+
+  <hr>
+
+  <section id="contact" class="block">
+    <h3>Contact</h3>
+    <p>The best way to reach me is on <a href="https://www.linkedin.com/in/taksh-pathak">LinkedIn</a>.
+    My code is on <a href="https://github.com/taksh1205">GitHub</a>.</p>
   </section>
 </main>
 
-<script>
-document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};try{navigator.clipboard.writeText(t).then(done,function(){sel(b)})}catch(e){sel(b)}})});
-function sel(b){var el=b.parentNode.querySelector('.reach-val');var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
-</script>
-
 <footer>
-  <div class="wrap"><span>© 2026 Taksh Pathak · Tempe, Arizona</span><span class="mono">Every number on this page comes from the linked repository.</span></div>
+  <div class="icons">
+    <a href="https://github.com/taksh1205" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/taksh-pathak" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>
+    </a>
+  </div>
+  <p class="copy">© Taksh Pathak · <a href="https://taksh1205.github.io/">taksh1205.github.io</a></p>
 </footer>
 </body>
 </html>
