@@ -130,3 +130,12 @@ footer::before { content: ""; display: block; border-top: 1px solid var(--line);
   .skills dd { margin-bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.email { margin: 14px 0 0; font: 400 12px Raleway, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; }
+.highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.highlights > div { background: var(--card); border: 1px solid var(--line); padding: 20px 22px; }
+.hl-k { display: block; font: 800 11px Raleway, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+.hl-v { display: block; font-size: 0.95rem; line-height: 1.55; }
+.contact-lines { line-height: 2; }
+@media (max-width: 900px) { .highlights { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .highlights { grid-template-columns: 1fr; } }
